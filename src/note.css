@@ -1,0 +1,45 @@
+/* A sticky note: coloured body, Meshwerk chrome for menus and dialogs */
+:root { --note: #fff1a6; --head: #f3e38f; --ink: #1d1d1d; --ink-soft: rgba(29,29,29,.55); --hover: rgba(0,0,0,.08); }
+body { background: var(--note); color: var(--ink); display: flex; flex-direction: column; }
+
+#head { height: 32px; flex: none; display: flex; align-items: center; background: var(--head); -webkit-app-region: drag; padding: 0 2px; }
+#head .grow { flex: 1; }
+.hb { -webkit-app-region: no-drag; width: 34px; height: 30px; border-radius: 4px; display: grid; place-items: center; color: var(--ink);
+  opacity: 0; transition: opacity .12s; }
+.hb svg { width: 16px; height: 16px; }
+.hb:hover { background: var(--hover); }
+body.focused .hb, body:hover .hb, .hb.on { opacity: .85; }
+.hb.on { color: var(--accent); opacity: 1; }
+body.dark .hb.on { color: var(--accent-hi); }
+#closeBtn:hover { background: var(--danger); color: #fff; }
+
+#scroll { flex: 1; overflow-y: auto; padding: 8px 16px 12px; cursor: text; }
+#editor { min-height: 100%; outline: none; user-select: text; word-wrap: break-word; overflow-wrap: anywhere;
+  font: 400 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; font-size-adjust: none; caret-color: var(--ink); }
+#editor.empty::before { content: attr(data-placeholder); color: var(--ink-soft); pointer-events: none; position: absolute; }
+#editor ul, #editor ol { margin: 2px 0; padding-left: 22px; }
+#editor img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 6px 0; }
+#editor img:hover { outline: 2px solid var(--accent-hi); }
+#editor a { color: inherit; text-decoration: underline; }
+#editor ::selection { background: rgba(34, 197, 94, .35); }
+body.dark #scroll::-webkit-scrollbar-thumb { background: #fff3; }
+#scroll::-webkit-scrollbar-thumb { background: #0002; }
+
+#tools { height: 0; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px; overflow: hidden; border-top: 1px solid transparent;
+  transition: height .12s; }
+body.focused #tools { height: 38px; border-top-color: var(--hover); }
+.tb { width: 32px; height: 30px; border-radius: 4px; display: grid; place-items: center; color: var(--ink); opacity: .8; }
+.tb svg { width: 17px; height: 17px; }
+.tb:hover { background: var(--hover); opacity: 1; }
+.tb.on { background: var(--hover); opacity: 1; box-shadow: inset 0 -2px 0 var(--accent-hi); }
+
+#menu { top: 34px; right: 6px; }
+.dragover #scroll { box-shadow: inset 0 0 0 2px var(--accent-hi); }
+
+#confirm { position: fixed; inset: 0; background: #0007; z-index: 60; display: grid; place-items: center; padding: 12px; }
+.dlg { width: 100%; max-width: 280px; padding: 16px; animation: pop .1s ease-out; }
+.dlg-title { font-size: 15px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.dlg-title::before { content: ""; width: 4px; height: 16px; background: var(--danger-hi); border-radius: 2px; }
+.dlg-text { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+.dlg-check { display: flex; align-items: center; gap: 8px; color: #ddd; font-size: 12px; margin-bottom: 14px; cursor: pointer; }
+.dlg-row { display: flex; gap: 8px; } .dlg-row .btn { flex: 1; }

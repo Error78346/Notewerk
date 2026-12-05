@@ -1,0 +1,61 @@
+/* Meshwerk design tokens and base controls (shared by every Notewerk page) */
+:root {
+  --accent: #16a34a;
+  --accent-hi: #22c55e;
+  --accent-lo: #0f7a37;
+  --accent-glow: rgba(34, 197, 94, 0.35);
+  --danger: #dc2626;
+  --danger-hi: #ef4444;
+  --bar: #1b1b1b;
+  --ribbon: #2b2b2b;
+  --ribbon-hi: #3a3a3a;
+  --panel: rgba(32, 32, 32, 0.97);
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --line: #444;
+  --ui-font: 700 13px/1.3 "Agency FB", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font: var(--ui-font); font-size-adjust: 0.53; letter-spacing: .02em; user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hidden { display: none !important; }
+
+/* buttons */
+.btn { height: 32px; padding: 0 14px; border-radius: 4px; background: #3a3a3a; border: 1px solid #4a4a4a; color: var(--text); }
+.btn:hover { background: #454545; }
+.btn.primary { background: var(--accent); border-color: var(--accent-lo); color: #fff; }
+.btn.primary:hover { background: var(--accent-hi); }
+.btn.danger { background: var(--danger); border-color: #991b1b; color: #fff; }
+.btn.danger:hover { background: var(--danger-hi); }
+
+/* floating dark panel (menus, dialogs) */
+.floating { background: var(--panel); border: 1px solid #3c3c3c; border-radius: 6px; box-shadow: 0 6px 24px #0008; color: var(--text); }
+.menu { position: absolute; z-index: 40; min-width: 200px; padding: 6px 0; animation: pop .1s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+.menu .mi { display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 14px; text-align: left; color: #e9e9e9; }
+.menu .mi:hover { background: #3a3a3a; }
+.menu .mi svg { width: 16px; height: 16px; flex: none; }
+.menu .mi .kbd { margin-left: auto; color: var(--muted); font-size: 11px; }
+.menu .mi.on svg { color: var(--accent-hi); }
+.menu .mi.bad:hover { background: #4a1d1d; color: #fecaca; }
+.menu .sep { height: 1px; background: #444; margin: 6px 0; }
+.menu .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 4px 14px 6px; }
+
+/* colour swatches */
+.swatches { display: grid; grid-template-columns: repeat(5, 30px); gap: 6px; padding: 2px 14px 6px; }
+.swatch { width: 30px; height: 30px; border-radius: 4px; border: 2px solid transparent; box-shadow: 0 0 0 1px #0006 inset; position: relative; }
+.swatch:hover { border-color: #fff; }
+.swatch.on { border-color: var(--accent-hi); box-shadow: 0 0 0 1px #0006 inset, 0 0 0 3px var(--accent-glow); }
+.swatch.custom { background: conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444); }
+.swatch.custom svg { position: absolute; inset: 6px; width: 14px; height: 14px; color: #fff; stroke-width: 2.4; filter: drop-shadow(0 0 2px #000); }
+input.colorpick { position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; }
+
+/* toggle switch */
+.toggle { appearance: none; width: 36px; height: 20px; border-radius: 10px; background: #4a4a4a; position: relative; cursor: pointer; flex: none; transition: background .12s; margin: 0; }
+.toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #ddd; transition: transform .12s; }
+.toggle:checked { background: var(--accent); }
+.toggle:checked::after { transform: translateX(16px); background: #fff; }
+
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #5558; border-radius: 4px; } ::-webkit-scrollbar-track { background: transparent; }

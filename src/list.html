@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'">
+<title>Notewerk</title>
+<link rel="stylesheet" href="meshwerk.css">
+<link rel="stylesheet" href="list.css">
+</head>
+<body>
+  <header id="titlebar">
+    <button class="tb-btn hidden" id="backBtn" title="Back"></button>
+    <span id="logo"></span>
+    <span id="title">Notewerk</span>
+    <div class="grow"></div>
+    <button class="tb-btn" id="newBtn" title="New note (Ctrl+N)"></button>
+    <button class="tb-btn" id="setBtn" title="Settings"></button>
+    <button class="tb-btn close" id="closeBtn" title="Close"></button>
+  </header>
+
+  <section id="notesView">
+    <div class="searchbar">
+      <span class="sicon" id="sIcon"></span>
+      <input id="search" type="text" placeholder="Search notes" spellcheck="false">
+    </div>
+    <div id="cards"></div>
+    <div id="empty" class="hidden"></div>
+  </section>
+
+  <section id="settingsView" class="hidden">
+    <h3>Settings</h3>
+    <label class="row"><span><b>Confirm before deleting</b><small>Ask before a note is deleted</small></span><input type="checkbox" class="toggle" id="setConfirm"></label>
+    <label class="row"><span><b>Start with Windows</b><small>Notewerk opens in the tray when you sign in, with your open notes</small></span><input type="checkbox" class="toggle" id="setStart"></label>
+    <div class="row col"><span><b>Colour for new notes</b><small>Notes made with + in a note keep that note's colour</small></span>
+      <div class="swatches" id="defSwatches"></div>
+      <input type="color" id="defPick" class="colorpick">
+    </div>
+    <h3>Data</h3>
+    <button class="btn" id="folderBtn"></button>
+    <p class="about" id="about"></p>
+  </section>
+
+  <div id="cardMenu" class="menu floating hidden">
+    <button class="mi" id="cmOpen"></button>
+    <button class="mi bad" id="cmDelete"></button>
+  </div>
+
+  <div id="confirm" class="hidden">
+    <div class="floating dlg">
+      <div class="dlg-title">Delete this note?</div>
+      <div class="dlg-text">You can't get it back afterwards.</div>
+      <div class="dlg-row">
+        <button class="btn" id="keepBtn">Keep</button>
+        <button class="btn danger" id="delBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="colors.js"></script>
+  <script src="icons.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>

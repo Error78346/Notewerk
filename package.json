@@ -1,0 +1,26 @@
+{
+  "name": "notewerk",
+  "productName": "Notewerk",
+  "version": "1.0.0",
+  "description": "Sticky notes that live in the system tray",
+  "main": "main.js",
+  "author": "Error78346",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron tools/make-icon.js",
+    "smoke": "electron tools/smoke.js out/smoke",
+    "package": "node tools/package.js",
+    "installer": "npm run package && node tools/installer.js",
+    "release": "node tools/release.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0"
+  },
+  "homepage": "https://github.com/Error78346/Notewerk",
+  "repository": "https://github.com/Error78346/Notewerk",
+  "notewerk": {
+    "repo": "Error78346/Notewerk"
+  }
+}

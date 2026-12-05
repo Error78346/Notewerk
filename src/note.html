@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+<title>Notewerk</title>
+<link rel="stylesheet" href="meshwerk.css">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+  <header id="head">
+    <button class="hb" id="newBtn" title="New note (Ctrl+N)"></button>
+    <div class="grow"></div>
+    <button class="hb" id="pinBtn" title="Keep on top"></button>
+    <button class="hb" id="moreBtn" title="Menu"></button>
+    <button class="hb" id="closeBtn" title="Close note (Ctrl+W)"></button>
+  </header>
+
+  <main id="scroll">
+    <div id="editor" contenteditable="true" spellcheck="true" data-placeholder="Take a note…"></div>
+  </main>
+
+  <footer id="tools">
+    <button class="tb" data-cmd="bold" title="Bold (Ctrl+B)"></button>
+    <button class="tb" data-cmd="italic" title="Italic (Ctrl+I)"></button>
+    <button class="tb" data-cmd="underline" title="Underline (Ctrl+U)"></button>
+    <button class="tb" data-cmd="strikeThrough" title="Strikethrough (Ctrl+T)"></button>
+    <button class="tb" data-cmd="insertUnorderedList" title="Bullets (Ctrl+Shift+L)"></button>
+    <button class="tb" id="imgBtn" title="Add image"></button>
+    <input type="file" id="imgFile" accept="image/*" multiple class="hidden">
+  </footer>
+
+  <div id="menu" class="menu floating hidden">
+    <div class="label">Colour</div>
+    <div class="swatches" id="swatches"></div>
+    <input type="color" id="colorPick" class="colorpick">
+    <div class="sep"></div>
+    <button class="mi" id="miTop"></button>
+    <button class="mi" id="miList"></button>
+    <div class="sep"></div>
+    <button class="mi bad" id="miDelete"></button>
+  </div>
+
+  <div id="confirm" class="hidden">
+    <div class="floating dlg">
+      <div class="dlg-title">Delete this note?</div>
+      <div class="dlg-text">You can't get it back afterwards.</div>
+      <label class="dlg-check"><input type="checkbox" class="toggle" id="dontAsk"> Don't ask again</label>
+      <div class="dlg-row">
+        <button class="btn" id="keepBtn">Keep</button>
+        <button class="btn danger" id="delBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="colors.js"></script>
+  <script src="icons.js"></script>
+  <script src="note.js"></script>
+</body>
+</html>
